@@ -1,5 +1,7 @@
 "use client";
 
+import DecoMyHeartCover from "@/components/DecoMyHeartCover";
+import SodamCover from "@/components/SodamCover";
 import { WORKS, workHref, type Work } from "@/lib/works";
 import Image from "next/image";
 import Link from "next/link";
@@ -35,6 +37,7 @@ function WorkCard({
       onFocus={onCardHoverStart}
       onBlur={onCardHoverEnd}
     >
+      {work.id === "sodam" ? <SodamCover /> : work.id === "deco-my-heart" ? <DecoMyHeartCover /> : (
       <Image
         src={work.image}
         alt=""
@@ -43,6 +46,7 @@ function WorkCard({
         className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         priority={work.id === "kindletters"}
       />
+      )}
 
       {/* Bottom gradient for title legibility */}
       <div

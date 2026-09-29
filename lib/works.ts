@@ -11,7 +11,26 @@ export function workHref(id: string) {
   return `/works/${id}`;
 }
 
-export const WORKS: readonly Work[] = [
+/** Kept in the repo, but not listed or published until ready. */
+export const HIDDEN_WORK_IDS = new Set<string>(["deco-my-heart"]);
+
+const ALL_WORKS = [
+  {
+    id: "sodam",
+    title: "소담 · Sodam",
+    subtitle: "Clarity for every care journey",
+    image: "/images/works/sodam/sodam-card-v3.webp",
+    previewImage: "/images/works/sodam/sodam-card-v3.webp",
+    tags: ["Healthcare", "Product Design", "Mobile App"],
+  },
+  {
+    id: "deco-my-heart",
+    title: "Deco My Heart",
+    subtitle: "Decorated by the people you love",
+    image: "/images/works/deco-my-heart/deco-my-heart-card.webp",
+    previewImage: "/images/works/deco-my-heart/deco-my-heart-card-wide.webp",
+    tags: ["Valentine's", "Product Design", "Social"],
+  },
   {
     id: "hype",
     title: "Hype",
@@ -54,3 +73,7 @@ export const WORKS: readonly Work[] = [
     tags: ["UX Design", "Habit Design", "Product Design"],
   },
 ] as const;
+
+export const WORKS: readonly Work[] = ALL_WORKS.filter(
+  (work) => !HIDDEN_WORK_IDS.has(work.id),
+);

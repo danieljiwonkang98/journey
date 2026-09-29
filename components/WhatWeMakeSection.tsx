@@ -1,3 +1,5 @@
+import DecoMyHeartCover from "@/components/DecoMyHeartCover";
+import SodamCover from "@/components/SodamCover";
 import { WORKS, workHref, type Work } from "@/lib/works";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +12,7 @@ function WorkPreviewCard({ work }: { work: Work }) {
       style={{ height: "var(--works-grid-card-h)" }}
       aria-label={`${work.title} — ${work.subtitle}`}
     >
+      {work.id === "sodam" ? <SodamCover layout="wide" /> : work.id === "deco-my-heart" ? <DecoMyHeartCover layout="wide" /> : (
       <Image
         src={work.previewImage}
         alt=""
@@ -17,6 +20,7 @@ function WorkPreviewCard({ work }: { work: Work }) {
         sizes="(max-width: 1920px) 50vw, 920px"
         className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
       />
+      )}
 
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent"

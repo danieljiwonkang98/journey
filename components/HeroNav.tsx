@@ -26,7 +26,13 @@ export default function HeroNav() {
 
   return (
     <nav className="fixed top-4 left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:top-6">
-      <div className="glass-nav flex items-center py-1.5 pr-1.5 pl-5">
+      <div className="glass-nav flex items-center gap-5 px-4 py-3 md:hidden">
+        <HeroNavLogo />
+        <Link href="/works" className="text-xs font-semibold tracking-wide text-white">PORTFOLIO</Link>
+        <Link href="/#studio" className="whitespace-nowrap text-xs font-semibold tracking-wide text-white">ABOUT</Link>
+        <a href="mailto:daniel@startjourney.today" className="whitespace-nowrap text-xs font-semibold tracking-wide text-white">CONTACT ↗</a>
+      </div>
+      <div className="glass-nav hidden items-center py-1.5 pr-1.5 pl-5 md:flex">
         <HeroNavLogo />
 
         <div className="ml-4 flex items-center gap-6">

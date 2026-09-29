@@ -7,7 +7,7 @@ import MobileDesktopPrompt from "@/components/MobileDesktopPrompt";
 type Mode = "pending" | "mobile" | "desktop";
 
 /**
- * Mount either the phone gate or the full desktop home — never both.
+ * Mount either the lightweight phone portfolio or the full desktop home.
  * Dual DotWalkers loops (hidden + visible) can freeze canvas paint and look
  * like a blank black screen on phones.
  */

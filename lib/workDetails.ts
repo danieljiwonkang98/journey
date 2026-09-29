@@ -1,6 +1,9 @@
+import { HIDDEN_WORK_IDS } from "@/lib/works";
+
 export type GalleryRow = {
   columns: 1 | 2 | 3;
   images: readonly string[];
+  alts?: readonly string[];
 };
 
 export type WorkDetail = {
@@ -25,14 +28,59 @@ const GALLERY_LAYOUT: readonly GalleryRow[] = [
   { columns: 2, images: ["7", "8"] },
 ] as const;
 
-function galleryForProject(id: string): readonly GalleryRow[] {
+function galleryForProject(id: string, extension = "png", alts: readonly string[] = [], prefix = id): readonly GalleryRow[] {
   return GALLERY_LAYOUT.map((row) => ({
     columns: row.columns,
-    images: row.images.map((n) => `/images/works/${id}/${id}${n}.png`),
+    images: row.images.map((n) => `/images/works/${id}/${prefix}${n}.${extension}`),
+    alts: row.images.map((n) => alts[Number(n) - 1] ?? ""),
   }));
 }
 
-export const WORK_DETAILS: readonly WorkDetail[] = [
+const ALL_WORK_DETAILS = [
+  {
+    id: "sodam",
+    title: "Sodam",
+    product: "Sodam",
+    industry: "Healthcare",
+    industryLabel: "Healthcare & Family Care",
+    scope: "Product Design, Brand Identity, Mobile Development",
+    headerImage: "/images/works/sodam/sodam-hero-v3.webp",
+    introduction: "Introduction",
+    description: "Sodam helps families turn medical conversations into clear summaries and shared next steps, bringing a little more understanding to everyday care.",
+    gallery: galleryForProject("sodam", "webp", [
+      "A hand holding a phone displaying Sodam, from the original Figma mockup.",
+      "Sodam's original family illustrations connected around the orange app icon.",
+      "Sodam home, recording, and conversation screens in matching flat frames.",
+      "A close-up of Sodam's navigation and orange recording button.",
+      "Visit summary with a plain-language overview and key points.",
+      "Sodam's recording and family invitation interfaces side by side.",
+      "The next-step checklist with medication, appointments, and tests.",
+      "Sodam Talk with suggested questions and its original illustration.",
+    ], "sodam-v3-"),
+    externalUrl: "https://sodam.care",
+  },
+  {
+    id: "deco-my-heart",
+    title: "Deco My Heart",
+    product: "Deco My Heart",
+    industry: "Valentine's",
+    industryLabel: "Valentine's & Friendship",
+    scope: "Product Design, Brand Identity, Interaction Design",
+    headerImage: "/images/works/deco-my-heart/deco-my-heart-hero.webp",
+    introduction: "Introduction",
+    description:
+      "Deco My Heart is a Valentine's heart you share with the people you love. Friends leave ornaments and letters on it, and the messages stay sealed until Valentine's Day.",
+    gallery: galleryForProject("deco-my-heart", "webp", [
+      "The Deco My Heart plush, surrounded by flowers, gifts, and keys.",
+      "Embroidered ornaments friends can place on a heart.",
+      "Creating a heart, visiting a decorated one, and choosing an ornament.",
+      "Amy's heart, already covered with notes and patches.",
+      "Daniel's heart with its first ornament and a countdown still running.",
+      "A shareable heart beside a letter waiting for Valentine's Day.",
+      "Choosing a cherry ornament to leave on someone's heart.",
+      "The welcome, with an invitation to create a heart.",
+    ], "deco-my-heart-"),
+  },
   {
     id: "hype",
     title: "Hype",
@@ -112,6 +160,10 @@ export const WORK_DETAILS: readonly WorkDetail[] = [
     externalUrl: "https://www.miraihabits.com/",
   },
 ] as const;
+
+export const WORK_DETAILS: readonly WorkDetail[] = ALL_WORK_DETAILS.filter(
+  (work) => !HIDDEN_WORK_IDS.has(work.id),
+);
 
 export function getWorkDetail(id: string): WorkDetail | undefined {
   return WORK_DETAILS.find((work) => work.id === id);

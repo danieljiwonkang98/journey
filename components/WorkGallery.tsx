@@ -1,12 +1,12 @@
 import type { GalleryRow } from "@/lib/workDetails";
 import Image from "next/image";
 
-function GalleryImage({ src }: { src: string }) {
+function GalleryImage({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative w-full overflow-hidden rounded-[8px]">
       <Image
         src={src}
-        alt=""
+        alt={alt}
         width={1920}
         height={1080}
         sizes="(max-width: 1920px) 100vw, 920px"
@@ -29,8 +29,8 @@ function GalleryRowBlock({ row }: { row: GalleryRow }) {
       className={`grid ${gridClass}`}
       style={{ gap: "var(--space-work-detail-gallery-gap)" }}
     >
-      {row.images.map((src) => (
-        <GalleryImage key={src} src={src} />
+      {row.images.map((src, index) => (
+        <GalleryImage key={src} src={src} alt={row.alts?.[index] ?? ""} />
       ))}
     </div>
   );

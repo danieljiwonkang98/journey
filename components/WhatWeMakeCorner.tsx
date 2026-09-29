@@ -24,10 +24,11 @@ export default function WhatWeMakeCorner({
   });
 
   useEffect(() => {
-    updateVisibility();
+    const frame = window.requestAnimationFrame(updateVisibility);
     window.addEventListener("scroll", updateVisibility, { passive: true });
     window.addEventListener("resize", updateVisibility);
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateVisibility);
       window.removeEventListener("resize", updateVisibility);
     };
@@ -35,7 +36,7 @@ export default function WhatWeMakeCorner({
 
   return (
     <div
-      className="fixed top-4 right-[var(--space-works-page-inset-x)] z-50 flex flex-col items-end gap-0.5 transition-opacity duration-300 sm:top-6"
+      className="fixed top-4 right-[var(--space-works-page-inset-x)] z-50 hidden flex-col md:flex items-end gap-0.5 transition-opacity duration-300 sm:top-6"
       style={{
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? "auto" : "none",

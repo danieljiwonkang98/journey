@@ -1,6 +1,8 @@
 "use client";
 
 import { attachSeamlessLoop } from "@/lib/seamlessVideoLoop";
+import DecoMyHeartCover from "@/components/DecoMyHeartCover";
+import SodamCover from "@/components/SodamCover";
 import { WORKS } from "@/lib/works";
 import { getRelatedWorks, type WorkDetail } from "@/lib/workDetails";
 import Image from "next/image";
@@ -23,6 +25,7 @@ function RelatedWorkCard({ work }: { work: WorkDetail }) {
       aria-label={work.title}
     >
       <div className="absolute inset-0 overflow-hidden rounded-[8px]">
+        {work.id === "sodam" ? <SodamCover /> : work.id === "deco-my-heart" ? <DecoMyHeartCover /> : (
         <Image
           src={preview?.previewImage ?? work.headerImage}
           alt=""
@@ -30,6 +33,7 @@ function RelatedWorkCard({ work }: { work: WorkDetail }) {
           sizes="(max-width: 1920px) 30vw, 520px"
           className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
+        )}
       </div>
 
       <div className="continue-journey-card-footer absolute inset-x-0 bottom-0 rounded-b-[8px]">
