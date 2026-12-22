@@ -4,6 +4,29 @@ import { WORKS, workHref, type Work } from "@/lib/works";
 import Image from "next/image";
 import Link from "next/link";
 
+function WorkCover({
+  work,
+  layout,
+}: {
+  work: Work;
+  layout: "portrait" | "wide";
+}) {
+  if (work.id === "sodam") return <SodamCover layout={layout} />;
+  if (work.id === "deco-my-heart") return <DecoMyHeartCover layout={layout} />;
+
+  return (
+    <Image
+      src={layout === "wide" ? work.previewImage : work.image}
+      alt=""
+      fill
+      sizes={
+        layout === "wide" ? "(max-width: 1920px) 50vw, 920px" : "100vw"
+      }
+      className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+    />
+  );
+}
+
 function WorkPreviewCard({ work }: { work: Work }) {
   return (
     <Link
@@ -12,15 +35,14 @@ function WorkPreviewCard({ work }: { work: Work }) {
       style={{ height: "var(--works-grid-card-h)" }}
       aria-label={`${work.title} — ${work.subtitle}`}
     >
-      {work.id === "sodam" ? <SodamCover layout="wide" /> : work.id === "deco-my-heart" ? <DecoMyHeartCover layout="wide" /> : (
-      <Image
-        src={work.previewImage}
-        alt=""
-        fill
-        sizes="(max-width: 1920px) 50vw, 920px"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-      />
-      )}
+      {/* Phones use the home carousel's portrait art; the wide art needs the
+          two-column grid. Lazy images inside display:none are never fetched. */}
+      <div className="absolute inset-0 md:hidden">
+        <WorkCover work={work} layout="portrait" />
+      </div>
+      <div className="absolute inset-0 hidden md:block">
+        <WorkCover work={work} layout="wide" />
+      </div>
 
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent"
@@ -62,9 +84,9 @@ export default function WhatWeMakeSection() {
           className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
           style={{ marginTop: "var(--space-works-page-headline-gap)" }}
         >
-          <p className="type-works-page-body max-w-[720px]">
-            We invent, test, and build — before being asked.
-            <br />
+          <p className="type-works-page-body max-w-[720px] text-pretty md:text-wrap">
+            We invent, test, and build — before being asked.{" "}
+            <br className="max-md:hidden" />
             These are projects we created because we couldn&apos;t not make
             them.
           </p>

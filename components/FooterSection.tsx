@@ -20,9 +20,11 @@ const SOCIAL_LINKS = [
 const WHITE_FILTER = "brightness(0) invert(1)";
 
 function useSeoulTime() {
-  const [state, setState] = useState<{ time: string; isDay: boolean } | null>(
-    null,
-  );
+  const [state, setState] = useState<{
+    time: string;
+    isDay: boolean;
+    year: number;
+  } | null>(null);
 
   useEffect(() => {
     const tick = () => {
@@ -43,7 +45,7 @@ function useSeoulTime() {
       );
       const isDay = hour >= 6 && hour < 18;
 
-      setState({ time, isDay });
+      setState({ time, isDay, year: now.getFullYear() });
     };
 
     tick();
@@ -56,7 +58,6 @@ function useSeoulTime() {
 
 export default function FooterSection() {
   const seoul = useSeoulTime();
-  const year = new Date().getFullYear();
 
   return (
     <footer
@@ -128,14 +129,18 @@ export default function FooterSection() {
               className="type-footer-copyright"
               style={{ marginTop: "var(--space-footer-cta-copyright-gap)" }}
             >
-              {year} Journey Inc. All rights reserved.
+              {/* From the clock, not render: the static HTML may be from last year. */}
+              {seoul?.year} Journey Inc. All rights reserved.
               <br />
               Flows become products.
             </p>
           </div>
 
           {/* Right — link columns */}
-          <div className="flex" style={{ gap: "var(--space-footer-cols-gap)" }}>
+          <div
+            className="grid grid-cols-2 md:flex"
+            style={{ gap: "var(--space-footer-cols-gap)" }}
+          >
             <nav aria-label="Explore">
               <p className="type-footer-col-label">Explore</p>
               <ul

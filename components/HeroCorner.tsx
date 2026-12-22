@@ -28,13 +28,13 @@ export default function HeroCorner() {
 
   return (
     <div
-      className="fixed top-4 right-4 z-50 flex flex-col items-end gap-3 transition-opacity duration-300 sm:top-6 sm:right-6"
+      className="absolute inset-x-6 top-[88px] z-40 transition-opacity duration-300 sm:top-[104px] lg:fixed lg:inset-x-auto lg:top-6 lg:right-6 lg:z-50"
       style={{
         opacity: visible ? 1 : 0,
         pointerEvents: visible ? "auto" : "none",
       }}
     >
-      <div className="flex flex-col items-end gap-0.5">
+      <div className="flex items-center justify-between lg:flex-col lg:items-end lg:gap-0.5">
         <HeroCornerTime />
         <a
           href="mailto:daniel@startjourney.today"

@@ -86,10 +86,10 @@ export default function StudioSection() {
           </h2>
 
           <p className="type-studio-body text-[#7A7A7A] lg:pt-2">
-            You work directly with the people who make it.
-            <br />
-            Design and engineering stay connected from
-            <br />
+            You work directly with the people who make it.{" "}
+            <br className="max-md:hidden" />
+            Design and engineering stay connected from{" "}
+            <br className="max-md:hidden" />
             first idea to launch.
           </p>
         </div>

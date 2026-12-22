@@ -9,7 +9,7 @@ export default function SodamCover({ layout = "portrait" }: SodamCoverProps) {
   const wide = layout === "wide";
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-[#FFE8D8]" aria-hidden="true">
+    <div className="absolute inset-0 overflow-hidden bg-[#FFE9D9]" aria-hidden="true">
       <Image
         src={
           wide
@@ -19,7 +19,11 @@ export default function SodamCover({ layout = "portrait" }: SodamCoverProps) {
         alt=""
         fill
         sizes={wide ? "(max-width: 767px) 100vw, 50vw" : "(max-width: 1920px) 36vw, 700px"}
-        className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
+        className={`object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] ${
+          // Phones: drop the art so the logo clears the card's tags. The
+          // backdrop is the art's own flat colour, so no seam shows.
+          wide ? "" : "max-md:translate-y-[20%]"
+        }`}
       />
     </div>
   );

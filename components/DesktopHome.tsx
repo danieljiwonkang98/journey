@@ -14,12 +14,15 @@ import SelectedWorkSection from "@/components/SelectedWorkSection";
 import StudioSection from "@/components/StudioSection";
 import WaveBarsTransition from "@/components/WaveBarsTransition";
 
+/** The home page at every screen size. Phone tuning lives in globals.css. */
 export default function DesktopHome() {
   return (
     <>
-      {/* Fixed background — stays put while content scrolls */}
-      <div className="pointer-events-none fixed inset-0 z-0">
-        <DotWalkers />
+      {/* Fixed background — stays put while content scrolls.
+          lvh, not inset-0: the canvas must not resize as a phone’s URL bar
+          collapses, or it clears and flashes mid-scroll. */}
+      <div className="pointer-events-none fixed inset-x-0 top-0 z-0 h-lvh">
+        <DotWalkers pinned />
       </div>
 
       {/* Always-on chrome — outside overflow sections so it never clips */}
@@ -32,7 +35,7 @@ export default function DesktopHome() {
           mix-blend-mode: exclusion before it can invert against DotWalkers. */}
       <section
         id="hero"
-        className="relative h-dvh min-h-dvh overflow-hidden"
+        className="relative h-svh min-h-svh overflow-hidden"
       >
         <JourneyWordmark />
         <HeroCorner />

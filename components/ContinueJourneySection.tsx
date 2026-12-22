@@ -17,7 +17,7 @@ function RelatedWorkCard({ work }: { work: WorkDetail }) {
   return (
     <Link
       href={`/works/${work.id}`}
-      className="group relative mx-auto block shrink-0 rounded-[8px] lg:mx-0"
+      className="group relative block shrink-0 rounded-[8px]"
       style={{
         width: "var(--space-continue-journey-card-w)",
         height: "var(--space-continue-journey-card-h)",
@@ -25,7 +25,7 @@ function RelatedWorkCard({ work }: { work: WorkDetail }) {
       aria-label={work.title}
     >
       <div className="absolute inset-0 overflow-hidden rounded-[8px]">
-        {work.id === "sodam" ? <SodamCover /> : work.id === "deco-my-heart" ? <DecoMyHeartCover /> : (
+        {work.id === "sodam" ? <SodamCover layout="wide" /> : work.id === "deco-my-heart" ? <DecoMyHeartCover layout="wide" /> : (
         <Image
           src={preview?.previewImage ?? work.headerImage}
           alt=""
@@ -108,7 +108,7 @@ export default function ContinueJourneySection({
         </h2>
 
         <div
-          className="flex flex-col items-center lg:flex-row lg:flex-nowrap lg:items-center lg:justify-center"
+          className="grid grid-cols-1 md:grid-cols-2 lg:flex lg:flex-nowrap lg:items-center lg:justify-center"
           style={{
             marginTop: "var(--space-continue-journey-row-top)",
             gap: "var(--space-works-grid-gap-x)",
@@ -117,7 +117,7 @@ export default function ContinueJourneySection({
           <RelatedWorkCard work={related[0]} />
 
           <div
-            className="relative shrink-0 overflow-hidden rounded-[8px] bg-black"
+            className="relative shrink-0 overflow-hidden rounded-[8px] bg-black max-lg:order-first md:max-lg:col-span-2"
             style={{
               width: "var(--space-continue-journey-video-w)",
               height: "var(--space-continue-journey-card-h)",

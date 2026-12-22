@@ -17,6 +17,11 @@ const params = {
   gap: 11,
 };
 
+/** Phones: fewer, slightly smaller walkers so the narrow field isn't crowded. */
+const COMPACT_MAX_W = 768;
+const COMPACT_COUNT = 6;
+const COMPACT_SIZE = 0.85;
+
 function rnd(a: number, b: number) {
   return a + Math.random() * (b - a);
 }
@@ -79,7 +84,7 @@ function createWalker(
     y: 0,
     dir: 0,
     color: pickWalkerColor(palette, others),
-    body: rnd(0.85, 1.25),
+    body: rnd(0.85, 1.25) * (W / DPR < COMPACT_MAX_W ? COMPACT_SIZE : 1),
     stepT: rnd(0.5, 0.62),
     turn: 0,
     pause: 0,
@@ -91,7 +96,9 @@ function createWalker(
   };
 
   if (inside) {
-    w.x = rnd(m, W - m);
+    // On narrow canvases a full inset would start everyone mid-column.
+    const inset = Math.min(m, W * 0.15);
+    w.x = rnd(inset, W - inset);
     w.y = rnd(m, H - m);
     w.dir = rnd(0, Math.PI * 2);
   } else {
@@ -397,7 +404,16 @@ function drawFigure(
   g.globalAlpha = 1;
 }
 
-export default function DotWalkers({ bright = false }: { bright?: boolean }) {
+type DotWalkersProps = {
+  bright?: boolean;
+  /** Fixed behind the page: covered by content after the first viewport. */
+  pinned?: boolean;
+};
+
+export default function DotWalkers({
+  bright = false,
+  pinned = false,
+}: DotWalkersProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -437,6 +453,19 @@ export default function DotWalkers({ bright = false }: { bright?: boolean }) {
     const walkers: WalkerState[] = [];
     let rafId = 0;
     let last = performance.now();
+
+    /** Stop the loop when off screen or covered, so only one canvas ever runs. */
+    function isVisible() {
+      if (pinned) return window.scrollY < window.innerHeight;
+      const rect = container!.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < window.innerHeight;
+    }
+
+    function resumeIfVisible() {
+      if (rafId || W < 1 || H < 1 || !isVisible()) return;
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
 
     function beginScatter(origin: { x: number; y: number }, now: number) {
       mode = "scatter";
@@ -615,7 +644,9 @@ export default function DotWalkers({ bright = false }: { bright?: boolean }) {
         }
       }
       ctx2.globalAlpha = 1;
-      rafId = requestAnimationFrame(frame);
+      // Decide after painting: a canvas that mounts or resizes off screen still
+      // needs one frame, or its section shows through blank.
+      rafId = isVisible() ? requestAnimationFrame(frame) : 0;
     }
 
     const onPointerMove = (e: PointerEvent) => {
@@ -635,7 +666,7 @@ export default function DotWalkers({ bright = false }: { bright?: boolean }) {
     };
 
     resize();
-    setCount(params.count);
+    setCount(W / DPR < COMPACT_MAX_W ? COMPACT_COUNT : params.count);
     if (!rafId) {
       rafId = requestAnimationFrame(frame);
     }
@@ -645,6 +676,7 @@ export default function DotWalkers({ bright = false }: { bright?: boolean }) {
     // Listen on window so seek-to-cursor still works when the canvas
     // sits under scrolling content with pointer-events-none.
     window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("scroll", resumeIfVisible, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
     window.addEventListener("blur", onPointerLeave);
 
@@ -652,13 +684,14 @@ export default function DotWalkers({ bright = false }: { bright?: boolean }) {
       cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("scroll", resumeIfVisible);
       document.documentElement.removeEventListener(
         "pointerleave",
         onPointerLeave,
       );
       window.removeEventListener("blur", onPointerLeave);
     };
-  }, [bright]);
+  }, [bright, pinned]);
 
   return (
     <div ref={containerRef} className="absolute inset-0">

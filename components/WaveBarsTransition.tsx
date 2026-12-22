@@ -40,6 +40,10 @@ function wave(i: number, t: number, layer: 0 | 1 | 2) {
   );
 }
 
+/** Shrink the bars below this width so a phone shows a wave, not a few posts. */
+const FULL_SCALE_W = 768;
+const MIN_SCALE = 0.6;
+
 function clamp(v: number, a: number, b: number) {
   return Math.min(Math.max(v, a), b);
 }
@@ -60,16 +64,17 @@ export default function WaveBarsTransition() {
     let W = 0;
     let H = 0;
     let DPR = 1;
+    let scale = 1;
     let t = 0;
     let last = performance.now();
     let rafId = 0;
     let running = false;
 
     const paint = (time: number) => {
-      const tw = PARAMS.pitch * DPR * 0.5;
+      const tw = PARAMS.pitch * scale * DPR * 0.5;
       const r = tw / 2;
-      const amp = PARAMS.amp * DPR;
-      const reach = PARAMS.reach * DPR;
+      const amp = PARAMS.amp * scale * DPR;
+      const reach = PARAMS.reach * scale * DPR;
       const n = Math.ceil(W / tw) + 2;
       const baseY = H * 0.45;
 
@@ -114,6 +119,7 @@ export default function WaveBarsTransition() {
       const { clientWidth, clientHeight } = wrap;
       if (clientWidth <= 0 || clientHeight <= 0) return;
 
+      scale = clamp(clientWidth / FULL_SCALE_W, MIN_SCALE, 1);
       W = canvas.width = Math.round(clientWidth * DPR);
       H = canvas.height = Math.round(clientHeight * DPR);
       canvas.style.width = `${clientWidth}px`;
@@ -169,7 +175,7 @@ export default function WaveBarsTransition() {
     <div
       ref={wrapRef}
       id="services-entry"
-      className="relative z-10 h-[min(42vh,420px)] w-full overflow-hidden bg-white"
+      className="relative z-10 h-[min(30svh,420px)] md:h-[min(42vh,420px)] w-full overflow-hidden bg-white"
       aria-hidden
     >
       <canvas

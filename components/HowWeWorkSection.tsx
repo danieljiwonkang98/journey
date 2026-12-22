@@ -19,7 +19,7 @@ export default function HowWeWorkSection() {
         </h2>
 
         <p
-          className="type-craft-body text-[#7A7A7A]"
+          className="type-craft-body text-balance text-[#7A7A7A] md:text-wrap"
           style={{ marginTop: "var(--space-craft-headline-gap)" }}
         >
           First, we define what to build.

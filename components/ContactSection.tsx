@@ -26,7 +26,7 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 h-dvh overflow-hidden"
+      className="relative z-10 h-svh overflow-hidden bg-white"
       aria-labelledby="contact-heading"
     >
       <div className="pointer-events-none absolute inset-0">
@@ -35,9 +35,9 @@ export default function ContactSection() {
 
       <div className="relative z-10 flex h-full items-center justify-center px-6">
         <div className="flex max-w-[min(1100px,92vw)] flex-col items-center text-center">
-          <h2 id="contact-heading" className="type-section-headline text-black">
-            Have an idea worth
-            <br />
+          <h2 id="contact-heading" className="type-section-headline text-balance text-black md:text-wrap">
+            Have an idea worth{" "}
+            <br className="max-md:hidden" />
             taking further?
           </h2>
 

@@ -13,7 +13,7 @@ function easeInQuad(t: number) {
 /**
  * One-shot magnet from the hero into manifesto — only fires when resting at
  * the top of the page and scrolling down. Never pulls back to manifesto on
- * the way up.
+ * the way up. Skipped on touch, where it would fight the finger's own scroll.
  */
 export default function HeroManifestoSnap() {
   const lastScrollYRef = useRef(0);
@@ -22,6 +22,7 @@ export default function HeroManifestoSnap() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) return;
 
     lastScrollYRef.current = window.scrollY;
 

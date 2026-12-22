@@ -8,6 +8,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
 
 const SCROLL_SPEED_PX_PER_SEC = 80;
+/** Phone cards are under half the width, so halve the speed to keep the pace. */
+const PHONE_SCROLL_SPEED_PX_PER_SEC = 40;
 const RESUME_DELAY_MS = 1500;
 const DRAG_CLICK_THRESHOLD_PX = 5;
 
@@ -83,7 +85,7 @@ function WorkCardsTrack({
 } & CardInteractionHandlers) {
   return (
     <div
-      className="flex shrink-0 gap-6 pr-6"
+      className="flex shrink-0 gap-4 pr-4 md:gap-6 md:pr-6"
       aria-hidden={ariaHidden || undefined}
     >
       {works.map((work) => (
@@ -177,7 +179,10 @@ function useContinuousWorkCarousel() {
       const loopWidth = loopWidthRef.current;
       if (loopWidth <= 0) return;
 
-      const duration = loopWidth / SCROLL_SPEED_PX_PER_SEC;
+      const speed = window.matchMedia("(max-width: 767px)").matches
+        ? PHONE_SCROLL_SPEED_PX_PER_SEC
+        : SCROLL_SPEED_PX_PER_SEC;
+      const duration = loopWidth / speed;
       const progress = positionRef.current / loopWidth;
       const delay = -progress * duration;
 
@@ -344,7 +349,7 @@ export default function SelectedWorkSection() {
       </div>
 
       <div
-        className="pl-[var(--space-works-inset)]"
+        className="pl-[var(--space-works-inset)] max-md:pr-6"
         style={{ paddingTop: "var(--space-works-label-top)" }}
       >
         <p className="type-section-label text-white">Selected work</p>
@@ -354,8 +359,8 @@ export default function SelectedWorkSection() {
           className="type-section-headline text-white"
           style={{ marginTop: "var(--space-works-headline-top)" }}
         >
-          Digital products, shaped
-          <br />
+          Digital products, shaped{" "}
+          <br className="max-md:hidden" />
           from first sketch to final ship.
         </h2>
       </div>

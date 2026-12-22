@@ -1,9 +1,9 @@
-import HomeExperience from "@/components/HomeExperience";
+import DesktopHome from "@/components/DesktopHome";
 
 export default function Home() {
   return (
     <main className="relative">
-      <HomeExperience />
+      <DesktopHome />
     </main>
   );
 }

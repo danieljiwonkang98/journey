@@ -8,7 +8,8 @@ const SENTENCES = [
 ] as const;
 
 const INACTIVE_ALPHA = 0.14;
-const TRACK_HEIGHT = "320dvh";
+/** svh, so the track doesn't grow (and shift the page) as a phone's URL bar collapses. */
+const TRACK_HEIGHT = "320svh";
 const REVEAL_START = 0.06;
 const REVEAL_END = 0.72;
 const FEATHER_PERCENT = 14;
@@ -85,7 +86,7 @@ export default function ManifestoSection() {
         Padding from Figma desktop frame (1920×1080).
         Type uses .type-manifesto — exact 76px at design size, fluid below.
       */}
-      <div className="sticky top-0 flex h-dvh min-h-dvh items-start bg-black pt-[min(240px,24dvh)] pr-[25vw] pl-[clamp(24px,2.5vw,48px)]">
+      <div className="sticky top-0 flex h-dvh min-h-dvh items-start bg-black pt-[min(240px,24dvh)] pr-6 pl-[clamp(24px,2.5vw,48px)] md:pr-[25vw]">
         <p
           className="type-manifesto w-full pb-[0.12em]"
           style={{

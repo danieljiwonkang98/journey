@@ -8,8 +8,8 @@ const BODY_LETTERS = [
 ] as const;
 
 const GAP = "gap-[clamp(4px,1.5vw,16px)]";
-const J_HEIGHT = "h-[min(28vh,18vw)] sm:h-[min(34vh,20vw)]";
-const BODY_HEIGHT = "h-[min(22vh,14vw)] sm:h-[min(26vh,16vw)]";
+const J_HEIGHT = "h-[min(28vh,18vw)] sm:h-[min(34vh,18vw)] lg:h-[min(34vh,20vw)]";
+const BODY_HEIGHT = "h-[min(22vh,14vw)] sm:h-[min(26vh,14vw)] lg:h-[min(26vh,16vw)]";
 
 export default function JourneyWordmark() {
   return (
@@ -44,11 +44,19 @@ export default function JourneyWordmark() {
         </div>
       </div>
 
+      {/* Phones: the notch above o–y is too short for copy, so it sits on top. */}
+      <p className="type-tagline pointer-events-none absolute inset-x-6 bottom-[calc(min(28vh,18vw)+2rem)] text-left text-balance text-white md:hidden">
+        <span className="block">Every idea starts with a step.</span>
+        <span className="block text-white/70">
+          We design and build digital products from idea to launch.
+        </span>
+      </p>
+
       {/*
         Same geometry as the letter row (J + body widths) so justify-center
         lines up. Copy sits at the top of the J, above o–y.
       */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 flex w-full justify-center px-2 pb-2 sm:px-4 sm:pb-4">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 hidden w-full justify-center px-2 pb-2 sm:px-4 sm:pb-4 md:flex">
         <div
           className={`flex w-full max-w-[1400px] items-end justify-center ${GAP}`}
         >
