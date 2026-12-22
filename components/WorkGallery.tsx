@@ -19,9 +19,9 @@ function GalleryImage({ src, alt }: { src: string; alt: string }) {
 function GalleryRowBlock({ row }: { row: GalleryRow }) {
   const gridClass =
     row.columns === 3
-      ? "grid-cols-1 sm:grid-cols-3"
+      ? "grid-cols-1 md:grid-cols-3"
       : row.columns === 2
-        ? "grid-cols-1 sm:grid-cols-2"
+        ? "grid-cols-1 md:grid-cols-2"
         : "grid-cols-1";
 
   return (

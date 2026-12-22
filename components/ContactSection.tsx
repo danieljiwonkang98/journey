@@ -26,14 +26,14 @@ export default function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative z-10 h-svh overflow-hidden bg-white"
+      className="relative z-10 min-h-svh overflow-hidden bg-white"
       aria-labelledby="contact-heading"
     >
       <div className="pointer-events-none absolute inset-0">
         <DotWalkers bright />
       </div>
 
-      <div className="relative z-10 flex h-full items-center justify-center px-6">
+      <div className="relative z-10 flex min-h-svh items-center justify-center px-6 py-24">
         <div className="flex max-w-[min(1100px,92vw)] flex-col items-center text-center">
           <h2 id="contact-heading" className="type-section-headline text-balance text-black md:text-wrap">
             Have an idea worth{" "}

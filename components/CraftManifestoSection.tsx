@@ -1,7 +1,7 @@
 export default function CraftManifestoSection() {
   return (
     <section
-      className="relative z-10 flex h-svh items-center justify-center overflow-hidden bg-black"
+      className="relative z-10 flex min-h-svh items-center justify-center overflow-hidden bg-black py-24"
       aria-labelledby="craft-manifesto-heading"
     >
       <div className="relative z-10 flex max-w-[min(920px,100vw)] flex-col items-center px-6 md:max-w-[min(920px,90vw)] text-center">
@@ -9,7 +9,7 @@ export default function CraftManifestoSection() {
 
         <h2
           id="craft-manifesto-heading"
-          className="type-craft-headline text-balance text-white md:text-wrap"
+          className="type-craft-headline text-balance text-white lg:text-wrap"
           style={{ marginTop: "var(--space-craft-label-gap)" }}
         >
           More Features Don&apos;t Make a Better Product.
@@ -18,7 +18,7 @@ export default function CraftManifestoSection() {
         </h2>
 
         <p
-          className="type-craft-body text-pretty text-white md:text-wrap"
+          className="type-craft-body text-pretty text-white lg:text-wrap"
           style={{ marginTop: "var(--space-craft-headline-gap)" }}
         >
           We question what belongs, focus on what matters, and make every detail

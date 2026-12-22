@@ -20,7 +20,7 @@ function WorkCover({
       alt=""
       fill
       sizes={
-        layout === "wide" ? "(max-width: 1920px) 50vw, 920px" : "100vw"
+        layout === "wide" ? "(max-width: 1920px) 50vw, 920px" : "(max-width: 579px) 100vw, 50vw"
       }
       className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
     />
@@ -31,16 +31,16 @@ function WorkPreviewCard({ work }: { work: Work }) {
   return (
     <Link
       href={workHref(work.id)}
-      className="group relative flex min-w-0 flex-1 flex-col items-start justify-between overflow-hidden rounded-[8px]"
+      className="work-card group relative flex min-w-0 flex-1 flex-col items-start justify-between overflow-hidden rounded-[8px]"
       style={{ height: "var(--works-grid-card-h)" }}
       aria-label={`${work.title} — ${work.subtitle}`}
     >
-      {/* Phones use the home carousel's portrait art; the wide art needs the
-          two-column grid. Lazy images inside display:none are never fetched. */}
-      <div className="absolute inset-0 md:hidden">
+      {/* Cards are portrait below desktop, so they use the home carousel's art.
+          Lazy images inside display:none are never fetched. */}
+      <div className="absolute inset-0 lg:hidden">
         <WorkCover work={work} layout="portrait" />
       </div>
-      <div className="absolute inset-0 hidden md:block">
+      <div className="absolute inset-0 hidden lg:block">
         <WorkCover work={work} layout="wide" />
       </div>
 

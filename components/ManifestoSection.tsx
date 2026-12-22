@@ -86,7 +86,7 @@ export default function ManifestoSection() {
         Padding from Figma desktop frame (1920×1080).
         Type uses .type-manifesto — exact 76px at design size, fluid below.
       */}
-      <div className="sticky top-0 flex h-dvh min-h-dvh items-start bg-black pt-[min(240px,24dvh)] pr-6 pl-[clamp(24px,2.5vw,48px)] md:pr-[25vw]">
+      <div className="sticky top-0 flex h-dvh min-h-dvh items-start bg-black pt-[clamp(88px,24dvh,240px)] pr-6 pl-[clamp(24px,2.5vw,48px)] md:pr-[25vw]">
         <p
           className="type-manifesto w-full pb-[0.12em]"
           style={{

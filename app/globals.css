@@ -198,46 +198,93 @@
 }
 
 /*
-  Tablet and below — the "Continue the Journey" row stacks, so its cards fill
-  the column instead of keeping their share of the desktop row.
+  Below desktop there are two frames, split at 580px (the `md` breakpoint):
+
+    under 580     phones and closed foldables, one column
+    580 to 1023   open foldables, phones held sideways, tablets, two columns
+
+  Real viewports to check: iPhone Duo 382×580 closed, 594×368 closed sideways,
+  669×867 open, 951×585 open sideways; Galaxy Fold about 412 closed and 750
+  open; Galaxy Flip 360, and about 340×320 on its cover.
+
+  The desktop values above bottom out at their clamp() minimums at these sizes,
+  which flattens the type scale. These keep the same hierarchy. Large type and
+  cards also follow svh, so they fit short screens. Never dvh: it changes as
+  the URL bar collapses, and type would jump mid-scroll.
 */
 @media (max-width: 1023px) {
   :root {
+    --text-meta: 13px;
+    --text-tagline: 17px;
+    --text-manifesto: clamp(26px, min(6vw, 8svh), 52px);
+    --text-section-label: 17px;
+    --text-section-headline: clamp(36px, min(7.6vw, 11svh), 60px);
+    --text-craft-headline: clamp(30px, min(6.2vw, 9svh), 50px);
+    --text-craft-body: 18px;
+    --text-studio-body: 18px;
+    --text-card-tag: 12px;
+    --text-card-title: clamp(24px, 8.4svh, 32px);
+    --text-founder-name: clamp(28px, 4.6vw, 48px);
+    --text-founder-role: 14px;
+    --text-contact-cta: 24px;
+    --text-footer-heading: 30px;
+    --text-works-page-headline: clamp(48px, 9vw, 76px);
+    --text-works-page-body: 18px;
+    --text-work-detail-description: clamp(32px, 5.2vw, 42px);
+
+    /* Cards keep the 700 × 890 desktop frame and never outgrow the screen */
+    --work-card-w: clamp(200px, min(42vw, 62svh), 380px);
+    --work-card-h: calc(var(--work-card-w) * 890 / 700);
+    --works-grid-card-h: min(
+      calc(
+        (100vw - 2 * var(--space-works-page-inset-x) - var(--space-works-grid-gap-x)) /
+          2 * 1.1
+      ),
+      max(260px, 86svh)
+    );
+
+    /* "Continue the Journey" stacks, so its cards fill their column */
     --space-continue-journey-card-w: 100%;
     --space-continue-journey-video-w: 100%;
-    --space-continue-journey-card-h: clamp(260px, calc(100vw * 300 / 768), 400px);
+    --space-continue-journey-card-h: clamp(
+      240px,
+      min(calc(100vw * 300 / 768), 86svh),
+      400px
+    );
+
+    --space-work-detail-meta-header-gap: 36px;
+    --space-footer-links-gap: 16px;
   }
 }
 
-/*
-  Phone frame (390 wide). The desktop values above bottom out at their clamp()
-  minimums here, which flattens the type scale. These keep the same hierarchy
-  at phone size: exact at 390, scaling with the viewport on either side.
-  Sizes use vw only — never dvh — so type doesn't jump as the URL bar collapses.
-*/
-@media (max-width: 767px) {
+/* Phone frame, exact at 390 wide */
+@media (max-width: 579px) {
   :root {
-    --text-meta: 13px;
     --text-nav: clamp(11px, calc(100vw * 13 / 390), 16px);
-    --text-tagline: clamp(15px, calc(100vw * 17 / 390), 22px);
-    --text-manifesto: clamp(30px, calc(100vw * 38 / 390), 68px);
-    --text-section-label: clamp(15px, calc(100vw * 16 / 390), 20px);
-    --text-section-headline: clamp(32px, calc(100vw * 41 / 390), 76px);
-    --text-craft-headline: clamp(30px, calc(100vw * 38 / 390), 68px);
-    --text-craft-body: clamp(16px, calc(100vw * 18 / 390), 22px);
-    --text-studio-body: clamp(16px, calc(100vw * 18 / 390), 22px);
-    --text-card-tag: 12px;
-    --text-card-title: clamp(28px, calc(100vw * 32 / 390), 44px);
-    --text-founder-name: clamp(32px, calc(100vw * 38 / 390), 56px);
+    --text-tagline: clamp(15px, calc(100vw * 17 / 390), 20px);
+    --text-manifesto: clamp(24px, min(calc(100vw * 38 / 390), 8svh), 56px);
+    --text-section-label: clamp(15px, calc(100vw * 16 / 390), 18px);
+    --text-section-headline: clamp(
+      32px,
+      min(calc(100vw * 41 / 390), 11svh),
+      60px
+    );
+    --text-craft-headline: clamp(
+      28px,
+      min(calc(100vw * 38 / 390), 10svh),
+      56px
+    );
+    --text-craft-body: clamp(16px, calc(100vw * 18 / 390), 20px);
+    --text-studio-body: clamp(16px, calc(100vw * 18 / 390), 20px);
+    --text-card-title: clamp(24px, min(calc(100vw * 32 / 390), 8.4svh), 40px);
+    --text-founder-name: clamp(32px, calc(100vw * 38 / 390), 48px);
     --text-founder-role: 15px;
-    --text-contact-cta: 24px;
-    --text-footer-heading: clamp(26px, calc(100vw * 30 / 390), 40px);
-    --text-works-page-headline: clamp(40px, calc(100vw * 52 / 390), 88px);
-    --text-works-page-body: clamp(16px, calc(100vw * 18 / 390), 22px);
+    --text-footer-heading: clamp(26px, calc(100vw * 30 / 390), 36px);
+    --text-works-page-headline: clamp(40px, calc(100vw * 52 / 390), 72px);
+    --text-works-page-body: clamp(16px, calc(100vw * 18 / 390), 20px);
+    --text-work-detail-description: 32px;
 
-    /* Cards keep the 700 × 890 desktop frame */
-    --work-card-w: clamp(240px, calc(100vw * 300 / 390), 480px);
-    --work-card-h: calc(var(--work-card-w) * 890 / 700);
+    --work-card-w: clamp(200px, min(calc(100vw * 300 / 390), 62svh), 420px);
     --works-grid-card-h: calc(
       (100vw - 2 * var(--space-works-page-inset-x)) * 890 / 700
     );
@@ -245,18 +292,14 @@
       (100vw - 2 * var(--space-works-page-inset-x)) * 466 / 519
     );
 
-    --space-works-page-top: clamp(112px, calc(100vw * 136 / 390), 180px);
-    --space-work-detail-meta-header-gap: 36px;
+    --space-works-page-top: clamp(112px, calc(100vw * 136 / 390), 160px);
     --space-studio-cards-gap: 40px;
-    --space-footer-links-gap: 16px;
-  }
-
-  .work-card-tag {
-    padding: 5px 12px;
   }
 }
 
 @theme inline {
+  /* 580, not 768: an open foldable gets the two-column layouts, not a giant phone. */
+  --breakpoint-md: 36.25rem;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-journey-yellow: var(--journey-yellow);
@@ -706,6 +749,35 @@ html.snap-animating {
   backdrop-filter: blur(10px);
 }
 
+/*
+  Below desktop the cards shrink with the screen. Tighten the tags, and on the
+  shortest cards (a phone held sideways, a Flip cover screen) keep only the
+  first, so they never reach the title.
+*/
+@media (max-width: 1023px) {
+  .work-card {
+    container: work-card / size;
+  }
+
+  .work-card-tag {
+    padding: 5px 12px;
+  }
+
+  @container work-card (max-height: 340px) {
+    .work-card-tag:not(:first-child) {
+      display: none;
+    }
+  }
+}
+
+/*
+  Sections rarely end on a whole device pixel on Android (2.625x and similar),
+  and the black page shows through as a hairline. Spill 1px of white over it.
+*/
+.section-seam-white {
+  box-shadow: 0 1px 0 #fff;
+}
+
 .work-cards-row {
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -802,15 +874,15 @@ html.snap-animating {
 }
 
 /*
-  Phones: size the title to its own length so it fills the column like the
-  desktop headline does, without long names (INTERVIEWSHIELD) running off screen.
+  Below desktop: size the title to its own length so it fills the column like
+  the desktop headline does, without long names (INTERVIEWSHIELD) running off.
 */
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .work-detail .type-work-detail-title {
     font-size: clamp(
       28px,
       calc((100vw - 48px) / (var(--title-chars, 10) * 0.64)),
-      calc(100vw * 72 / 390)
+      min(calc(100vw * 72 / 390), 88px)
     );
   }
 }

@@ -43,6 +43,8 @@ function wave(i: number, t: number, layer: 0 | 1 | 2) {
 /** Shrink the bars below this width so a phone shows a wave, not a few posts. */
 const FULL_SCALE_W = 768;
 const MIN_SCALE = 0.6;
+/** Shrink them below this strip height too, or their round ends get cut flat. */
+const FULL_SCALE_H = 300;
 
 function clamp(v: number, a: number, b: number) {
   return Math.min(Math.max(v, a), b);
@@ -119,7 +121,10 @@ export default function WaveBarsTransition() {
       const { clientWidth, clientHeight } = wrap;
       if (clientWidth <= 0 || clientHeight <= 0) return;
 
-      scale = clamp(clientWidth / FULL_SCALE_W, MIN_SCALE, 1);
+      scale = Math.min(
+        clamp(clientWidth / FULL_SCALE_W, MIN_SCALE, 1),
+        clientHeight / FULL_SCALE_H,
+      );
       W = canvas.width = Math.round(clientWidth * DPR);
       H = canvas.height = Math.round(clientHeight * DPR);
       canvas.style.width = `${clientWidth}px`;
@@ -175,7 +180,7 @@ export default function WaveBarsTransition() {
     <div
       ref={wrapRef}
       id="services-entry"
-      className="relative z-10 h-[min(30svh,420px)] md:h-[min(42vh,420px)] w-full overflow-hidden bg-white"
+      className="relative z-10 h-[clamp(140px,30svh,420px)] md:h-[clamp(140px,42vh,420px)] w-full overflow-hidden bg-[linear-gradient(#000_50%,#fff_50%)] section-seam-white"
       aria-hidden
     >
       <canvas

@@ -18,11 +18,11 @@ export default function SodamCover({ layout = "portrait" }: SodamCoverProps) {
         }
         alt=""
         fill
-        sizes={wide ? "(max-width: 767px) 100vw, 50vw" : "(max-width: 1920px) 36vw, 700px"}
+        sizes={wide ? "50vw" : "(max-width: 1920px) 36vw, 700px"}
         className={`object-cover object-center transition-transform duration-500 group-hover:scale-[1.02] ${
-          // Phones: drop the art so the logo clears the card's tags. The
+          // Below desktop: drop the art so the logo clears the card's tags. The
           // backdrop is the art's own flat colour, so no seam shows.
-          wide ? "" : "max-md:translate-y-[20%]"
+          wide ? "" : "max-lg:translate-y-[23%] max-lg:object-top"
         }`}
       />
     </div>

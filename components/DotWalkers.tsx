@@ -18,7 +18,7 @@ const params = {
 };
 
 /** Phones: fewer, slightly smaller walkers so the narrow field isn't crowded. */
-const COMPACT_MAX_W = 768;
+const COMPACT_MAX_W = 580;
 const COMPACT_COUNT = 6;
 const COMPACT_SIZE = 0.85;
 
@@ -519,10 +519,18 @@ export default function DotWalkers({
       canvas!.style.width = `${rect.width}px`;
       canvas!.style.height = `${rect.height}px`;
       rebuildField();
+      // A foldable can switch between phone and tablet width mid-visit.
+      if (walkers.length > 0 && walkers.length !== targetCount()) {
+        setCount(targetCount());
+      }
       if (!rafId) {
         last = performance.now();
         rafId = requestAnimationFrame(frame);
       }
+    }
+
+    function targetCount() {
+      return W / DPR < COMPACT_MAX_W ? COMPACT_COUNT : params.count;
     }
 
     function setCount(n: number) {
@@ -666,7 +674,7 @@ export default function DotWalkers({
     };
 
     resize();
-    setCount(W / DPR < COMPACT_MAX_W ? COMPACT_COUNT : params.count);
+    setCount(targetCount());
     if (!rafId) {
       rafId = requestAnimationFrame(frame);
     }

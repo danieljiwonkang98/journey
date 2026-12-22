@@ -8,8 +8,8 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef } from "react";
 
 const SCROLL_SPEED_PX_PER_SEC = 80;
-/** Phone cards are under half the width, so halve the speed to keep the pace. */
-const PHONE_SCROLL_SPEED_PX_PER_SEC = 40;
+/** Cards are about half the width below desktop, so halve the speed to match. */
+const COMPACT_SCROLL_SPEED_PX_PER_SEC = 40;
 const RESUME_DELAY_MS = 1500;
 const DRAG_CLICK_THRESHOLD_PX = 5;
 
@@ -28,7 +28,7 @@ function WorkCard({
   return (
     <Link
       href={workHref(work.id)}
-      className="group relative block shrink-0 overflow-hidden rounded-[8px]"
+      className="work-card group relative block shrink-0 overflow-hidden rounded-[8px]"
       style={{
         width: "var(--work-card-w)",
         height: "var(--work-card-h)",
@@ -179,8 +179,8 @@ function useContinuousWorkCarousel() {
       const loopWidth = loopWidthRef.current;
       if (loopWidth <= 0) return;
 
-      const speed = window.matchMedia("(max-width: 767px)").matches
-        ? PHONE_SCROLL_SPEED_PX_PER_SEC
+      const speed = window.matchMedia("(max-width: 1023px)").matches
+        ? COMPACT_SCROLL_SPEED_PX_PER_SEC
         : SCROLL_SPEED_PX_PER_SEC;
       const duration = loopWidth / speed;
       const progress = positionRef.current / loopWidth;

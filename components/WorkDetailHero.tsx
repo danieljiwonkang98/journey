@@ -193,7 +193,7 @@ export default function WorkDetailHero({ work }: WorkDetailHeroProps) {
         </h1>
 
         <div
-          className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-[2fr_1fr_1fr] sm:gap-8"
+          className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-[2fr_1fr_1fr] lg:gap-8"
           style={{
             marginTop: "var(--space-work-detail-title-meta-gap)",
             paddingBottom: "var(--space-work-detail-meta-header-gap)",
@@ -202,7 +202,7 @@ export default function WorkDetailHero({ work }: WorkDetailHeroProps) {
           {meta.map((item, index) => (
             <div
               key={item.label}
-              className={`max-sm:last:col-span-2 ${riseClass(`work-detail-rise-delay-${index + 1}`)}`}
+              className={`max-lg:last:col-span-2 ${riseClass(`work-detail-rise-delay-${index + 1}`)}`}
             >
               <p className="type-work-detail-meta-label">{item.label}</p>
               <p
