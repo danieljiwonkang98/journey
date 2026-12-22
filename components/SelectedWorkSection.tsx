@@ -14,14 +14,13 @@ const RESUME_DELAY_MS = 1500;
 const DRAG_CLICK_THRESHOLD_PX = 5;
 
 type CardInteractionHandlers = {
-  onCardHoverStart: () => void;
-  onCardHoverEnd: () => void;
+  /** Hover or focus on a card started or ended. */
+  onCardActiveChange: () => void;
 };
 
 function WorkCard({
   work,
-  onCardHoverStart,
-  onCardHoverEnd,
+  onCardActiveChange,
 }: {
   work: Work;
 } & CardInteractionHandlers) {
@@ -34,10 +33,10 @@ function WorkCard({
         height: "var(--work-card-h)",
       }}
       aria-label={`${work.title} — ${work.subtitle}`}
-      onMouseEnter={onCardHoverStart}
-      onMouseLeave={onCardHoverEnd}
-      onFocus={onCardHoverStart}
-      onBlur={onCardHoverEnd}
+      onMouseEnter={onCardActiveChange}
+      onMouseLeave={onCardActiveChange}
+      onFocus={onCardActiveChange}
+      onBlur={onCardActiveChange}
     >
       {work.id === "sodam" ? <SodamCover /> : work.id === "deco-my-heart" ? <DecoMyHeartCover /> : (
       <Image
@@ -76,8 +75,7 @@ function WorkCardsTrack({
   works,
   ariaHidden,
   keyPrefix = "",
-  onCardHoverStart,
-  onCardHoverEnd,
+  onCardActiveChange,
 }: {
   works: readonly Work[];
   ariaHidden?: boolean;
@@ -92,8 +90,7 @@ function WorkCardsTrack({
         <WorkCard
           key={`${keyPrefix}${work.id}`}
           work={work}
-          onCardHoverStart={onCardHoverStart}
-          onCardHoverEnd={onCardHoverEnd}
+          onCardActiveChange={onCardActiveChange}
         />
       ))}
     </div>
@@ -110,7 +107,6 @@ function useContinuousWorkCarousel() {
   const positionRef = useRef(0);
   const loopWidthRef = useRef(0);
   const interactingRef = useRef(false);
-  const hoverCountRef = useRef(0);
   const resumeTimeoutRef = useRef<number | null>(null);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
@@ -121,19 +117,14 @@ function useContinuousWorkCarousel() {
     const track = trackRef.current;
     if (!track?.classList.contains("is-auto-playing")) return;
 
-    const shouldPause = hoverCountRef.current > 0 || interactingRef.current;
+    // Ask the page rather than count events: a mouse press focuses the card, and
+    // a count would then keep the carousel paused long after a drag. Only
+    // keyboard focus is focus-visible.
+    const cardInUse =
+      track.querySelector("a:hover, a:focus-visible") !== null;
+    const shouldPause = cardInUse || interactingRef.current;
     track.style.animationPlayState = shouldPause ? "paused" : "running";
   }, []);
-
-  const onCardHoverStart = useCallback(() => {
-    hoverCountRef.current += 1;
-    syncAnimationPlayState();
-  }, [syncAnimationPlayState]);
-
-  const onCardHoverEnd = useCallback(() => {
-    hoverCountRef.current = Math.max(0, hoverCountRef.current - 1);
-    syncAnimationPlayState();
-  }, [syncAnimationPlayState]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
@@ -262,10 +253,10 @@ function useContinuousWorkCarousel() {
 
       isDraggingRef.current = true;
       dragStartXRef.current = event.clientX;
-      dragStartPosRef.current = positionRef.current;
       dragDistanceRef.current = 0;
+      // Pausing reads the live position, so take the start point after it.
       pauseAutoPlay();
-      viewport.setPointerCapture(event.pointerId);
+      dragStartPosRef.current = positionRef.current;
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -276,6 +267,13 @@ function useContinuousWorkCarousel() {
         dragDistanceRef.current,
         Math.abs(delta),
       );
+      if (dragDistanceRef.current <= DRAG_CLICK_THRESHOLD_PX) return;
+
+      // Capture only once it is a real drag. Capturing on press sends the click
+      // to the carousel instead of the card, so its link never opens.
+      if (!viewport.hasPointerCapture(event.pointerId)) {
+        viewport.setPointerCapture(event.pointerId);
+      }
       applyManualPosition(dragStartPosRef.current - delta);
     };
 
@@ -302,8 +300,12 @@ function useContinuousWorkCarousel() {
       scheduleResume();
     };
 
+    // The browser's own link/image dragging would cancel ours.
+    const onDragStart = (event: DragEvent) => event.preventDefault();
+
     const onClickCapture = (event: MouseEvent) => {
-      if (dragDistanceRef.current > DRAG_CLICK_THRESHOLD_PX) {
+      // detail is 0 for keyboard clicks, which never follow a drag.
+      if (event.detail !== 0 && dragDistanceRef.current > DRAG_CLICK_THRESHOLD_PX) {
         event.preventDefault();
         event.stopPropagation();
       }
@@ -311,8 +313,10 @@ function useContinuousWorkCarousel() {
 
     viewport.addEventListener("pointerdown", onPointerDown);
     viewport.addEventListener("pointermove", onPointerMove);
-    viewport.addEventListener("pointerup", endDrag);
-    viewport.addEventListener("pointercancel", endDrag);
+    // On window: a press can end outside the carousel before it is captured.
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+    viewport.addEventListener("dragstart", onDragStart);
     viewport.addEventListener("wheel", onWheel, { passive: true });
     viewport.addEventListener("click", onClickCapture, true);
 
@@ -321,8 +325,9 @@ function useContinuousWorkCarousel() {
       intersectionObserver.disconnect();
       viewport.removeEventListener("pointerdown", onPointerDown);
       viewport.removeEventListener("pointermove", onPointerMove);
-      viewport.removeEventListener("pointerup", endDrag);
-      viewport.removeEventListener("pointercancel", endDrag);
+      window.removeEventListener("pointerup", endDrag);
+      window.removeEventListener("pointercancel", endDrag);
+      viewport.removeEventListener("dragstart", onDragStart);
       viewport.removeEventListener("wheel", onWheel);
       viewport.removeEventListener("click", onClickCapture, true);
       clearResumeTimeout();
@@ -330,11 +335,11 @@ function useContinuousWorkCarousel() {
     };
   }, [syncAnimationPlayState]);
 
-  return { viewportRef, trackRef, onCardHoverStart, onCardHoverEnd };
+  return { viewportRef, trackRef, syncAnimationPlayState };
 }
 
 export default function SelectedWorkSection() {
-  const { viewportRef, trackRef, onCardHoverStart, onCardHoverEnd } =
+  const { viewportRef, trackRef, syncAnimationPlayState } =
     useContinuousWorkCarousel();
 
   return (
@@ -373,15 +378,13 @@ export default function SelectedWorkSection() {
         <div ref={trackRef} className="work-cards-track flex w-max">
           <WorkCardsTrack
             works={WORKS}
-            onCardHoverStart={onCardHoverStart}
-            onCardHoverEnd={onCardHoverEnd}
+            onCardActiveChange={syncAnimationPlayState}
           />
           <WorkCardsTrack
             works={WORKS}
             ariaHidden
             keyPrefix="dup-"
-            onCardHoverStart={onCardHoverStart}
-            onCardHoverEnd={onCardHoverEnd}
+            onCardActiveChange={syncAnimationPlayState}
           />
         </div>
       </div>
