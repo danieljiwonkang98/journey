@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 const EXPLORE_LINKS = [
   { label: "Portfolio", href: "/works" },
-  { label: "Who we are", href: "#studio" },
+  { label: "Who we are", href: "/#studio" },
   { label: "Contact us", href: "mailto:daniel@startjourney.today" },
 ] as const;
 
@@ -152,7 +152,17 @@ export default function FooterSection() {
               >
                 {EXPLORE_LINKS.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="type-footer-link">
+                    <Link
+                      href={link.href}
+                      className="type-footer-link"
+                      onClick={() => {
+                        // Already on that page: go back to its top, or the
+                        // link seems to do nothing.
+                        if (window.location.pathname === link.href) {
+                          window.scrollTo({ top: 0 });
+                        }
+                      }}
+                    >
                       {link.label}
                     </Link>
                   </li>
